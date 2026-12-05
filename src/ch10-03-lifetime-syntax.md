@@ -221,10 +221,9 @@ The function signature now tells Rust that for some lifetime `'a`, the function
 takes two parameters, both of which are string slices that live at least as
 long as lifetime `'a`. The function signature also tells Rust that the string
 slice returned from the function will live at least as long as lifetime `'a`.
-In practice, it means that the lifetime of the reference returned by the
-`longest` function is the same as the smaller of the lifetimes of the values
-referred to by the function arguments. These relationships are what we want
-Rust to use when analyzing this code.
+In practice, the returned reference can be used only while both input
+references are valid. These relationships are what we want Rust to use when
+analyzing this code.
 
 Remember, when we specify the lifetime parameters in this function signature,
 we’re not changing the lifetimes of any values passed in or returned. Rather,
@@ -245,12 +244,10 @@ to be, the compiler might only be able to point to a use of our code many steps
 away from the cause of the problem.
 
 When we pass concrete references to `longest`, the concrete lifetime that is
-substituted for `'a` is the part of the scope of `x` that overlaps with the
-scope of `y`. In other words, the generic lifetime `'a` will get the concrete
-lifetime that is equal to the smaller of the lifetimes of `x` and `y`. Because
-we’ve annotated the returned reference with the same lifetime parameter `'a`,
-the returned reference will also be valid for the length of the smaller of the
-lifetimes of `x` and `y`.
+substituted for `'a` must fit within the lifetimes of both input references.
+It must also be long enough to cover the uses of the returned reference. The
+compiler infers a lifetime that satisfies these constraints; it can end before
+either input reference goes out of scope.
 
 Let’s look at how the lifetime annotations restrict the `longest` function by
 passing in references that have different concrete lifetimes. Listing 10-22 is
@@ -270,8 +267,8 @@ that is valid until the end of the inner scope. Run this code and you’ll see
 that the borrow checker approves; it will compile and print `The longest string
 is long string is long`.
 
-Next, let’s try an example that shows that the lifetime of the reference in
-`result` must be the smaller lifetime of the two arguments. We’ll move the
+Next, let’s try an example that shows that the reference in `result` cannot
+be used beyond the lifetime of either argument. We’ll move the
 declaration of the `result` variable outside the inner scope but leave the
 assignment of the value to the `result` variable inside the scope with
 `string2`. Then, we’ll move the `println!` that uses `result` to outside the
@@ -301,9 +298,9 @@ As humans, we can look at this code and see that `string1` is longer than
 `string2`, and therefore, `result` will contain a reference to `string1`.
 Because `string1` has not gone out of scope yet, a reference to `string1` will
 still be valid for the `println!` statement. However, the compiler can’t see
-that the reference is valid in this case. We’ve told Rust that the lifetime of
-the reference returned by the `longest` function is the same as the smaller of
-the lifetimes of the references passed in. Therefore, the borrow checker
+that the reference is valid in this case. We’ve told Rust that the reference
+returned by the `longest` function must not outlive either input reference.
+Therefore, the borrow checker
 disallows the code in Listing 10-23 as possibly having an invalid reference.
 
 Try designing more experiments that vary the values and lifetimes of the
