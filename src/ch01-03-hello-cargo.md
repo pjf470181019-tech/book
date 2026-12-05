@@ -229,7 +229,8 @@ let Cargo coordinate the build.
 Even though the `hello_cargo` project is simple, it now uses much of the real
 tooling you’ll use in the rest of your Rust career. In fact, to work on any
 existing projects, you can use the following commands to check out the code
-using Git, change to that project’s directory, and build:
+using Git, change to that project’s directory, and build. Replace the placeholder
+`example.org/someproject` with the URL of the repository you want to clone:
 
 ```console
 $ git clone example.org/someproject
