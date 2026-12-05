@@ -329,7 +329,7 @@ created; it won’t work:
 ```
 
 You’ll get an error like this because Rust prevents you from using the
-invalidated reference:
+invalidated variable `s1`:
 
 ```console
 {{#include ../listings/ch04-understanding-ownership/no-listing-04-cant-use-after-move/output.txt}}
@@ -382,7 +382,7 @@ src="img/trpl04-05.svg" class="center" style="width: 50%;" />
 <span class="caption">Figure 4-5: The representation in memory after the initial
 value has been replaced in its entirety</span>
 
-The original string thus immediately goes out of scope. Rust will run the `drop`
+The original string is thus dropped immediately. Rust will run the `drop`
 function on it and its memory will be freed right away. When we print the value
 at the end, it will be `"ahoy, world!"`.
 

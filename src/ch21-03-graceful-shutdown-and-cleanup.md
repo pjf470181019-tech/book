@@ -1,6 +1,6 @@
 ## Graceful Shutdown and Cleanup
 
-The code in Listing 21-20 is responding to requests asynchronously through the
+The code in Listing 21-20 is responding to requests concurrently through the
 use of a thread pool, as we intended. We get some warnings about the `workers`,
 `id`, and `thread` fields that we’re not using in a direct way that reminds us
 we’re not cleaning up anything. When we use the less elegant
@@ -197,7 +197,7 @@ the main thread waited for the rest of the `Worker` instances to finish. At that
 point, they had all exited their loops and stopped.
 
 Congrats! We’ve now completed our project; we have a basic web server that uses
-a thread pool to respond asynchronously. We’re able to perform a graceful
+a thread pool to respond concurrently. We’re able to perform a graceful
 shutdown of the server, which cleans up all the threads in the pool.
 
 Here’s the full code for reference:

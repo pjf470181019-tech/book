@@ -352,7 +352,7 @@ value of `15` rather than `5`:
 This technique is pretty neat! By using `RefCell<T>`, we have an outwardly
 immutable `List` value. But we can use the methods on `RefCell<T>` that provide
 access to its interior mutability so that we can modify our data when we need
-to. The runtime checks of the borrowing rules protect us from data races, and
+to. The runtime checks of the borrowing rules protect us from conflicting accesses within one thread, and
 it’s sometimes worth trading a bit of speed for this flexibility in our data
 structures. Note that `RefCell<T>` does not work for multithreaded code!
 `Mutex<T>` is the thread-safe version of `RefCell<T>`, and we’ll discuss
