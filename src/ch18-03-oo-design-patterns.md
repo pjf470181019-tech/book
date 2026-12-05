@@ -298,9 +298,9 @@ Compiler”][more-info-than-rustc]<!-- ignore --> section of Chapter 9 when we
 know that a `None` value is never possible, even though the compiler isn’t able
 to understand that.
 
-At this point, when we call `content` on the `&Box<dyn State>`, deref coercion
-will take effect on the `&` and the `Box` so that the `content` method will
-ultimately be called on the type that implements the `State` trait. That means
+At this point, when we call `content` on the `&Box<dyn State>`, Rust
+automatically dereferences the receiver so that the `content` method is called
+on the type that implements the `State` trait. That means
 we need to add `content` to the `State` trait definition, and that is where
 we’ll put the logic for what content to return depending on which state we
 have, as shown in Listing 18-18.

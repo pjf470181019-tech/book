@@ -674,7 +674,7 @@ Worker 0 got a job; executing.
 Worker 2 got a job; executing.
 ```
 
-Success! We now have a thread pool that executes connections asynchronously.
+Success! We now have a thread pool that executes connections concurrently.
 There are never more than four threads created, so our system won’t get
 overloaded if the server receives a lot of requests. If we make a request to
 _/sleep_, the server will be able to serve other requests by having another

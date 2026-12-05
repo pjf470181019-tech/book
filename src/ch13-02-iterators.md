@@ -138,7 +138,7 @@ some aspect of the original iterator.
 Listing 13-14 shows an example of calling the iterator adapter method `map`,
 which takes a closure to call on each item as the items are iterated through.
 The `map` method returns a new iterator that produces the modified items. The
-closure here creates a new iterator in which each item from the vector will be
+closure here specifies that each item from the vector will be
 incremented by 1.
 
 <Listing number="13-14" file-name="src/main.rs" caption="Calling the iterator adapter `map` to create a new iterator">
