@@ -42,7 +42,7 @@ system itself.
 And it turns out that threads and tasks often work
 very well together, because tasks can (at least in some runtimes) be moved
 around between threads. In fact, under the hood, the runtime we’ve been
-using—including the `spawn_blocking` and `spawn_task` functions—is multithreaded
+using—including the `spawn_task` function—is multithreaded
 by default! Many runtimes use an approach called _work stealing_ to
 transparently move tasks around between threads, based on how the threads are
 currently being utilized, to improve the system’s overall performance. That
