@@ -19,4 +19,4 @@ main reasons:
 
 ## Requirements
 
-This crate currently requires at least Rust 1.79.
+This crate currently requires at least Rust 1.85.
