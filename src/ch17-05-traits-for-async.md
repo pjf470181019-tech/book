@@ -420,7 +420,7 @@ vector at runtime and join them all.
 
 `Pin` and `Unpin` are mostly important for building lower-level libraries, or
 when you’re building a runtime itself, rather than for day-to-day Rust code.
-When you see these traits in error messages, though, now you’ll have a better
+When you see `Pin` and `Unpin` in error messages, though, now you’ll have a better
 idea of how to fix your code!
 
 > Note: This combination of `Pin` and `Unpin` makes it possible to safely
@@ -440,7 +440,7 @@ idea of how to fix your code!
 
 ### The `Stream` Trait
 
-Now that you have a deeper grasp on the `Future`, `Pin`, and `Unpin` traits, we
+Now that you have a deeper grasp on the `Future` and `Unpin` traits and the `Pin` type, we
 can turn our attention to the `Stream` trait. As you learned earlier in the
 chapter, streams are similar to asynchronous iterators. Unlike `Iterator` and
 `Future`, however, `Stream` has no definition in the standard library as of
@@ -529,7 +529,7 @@ to implement `Stream`, and then anyone who uses your data type can use
 `StreamExt` and its methods with it automatically.
 
 That’s all we’re going to cover for the lower-level details on these traits. To
-wrap up, let’s consider how futures (including streams), tasks, and threads all
+wrap up, let’s consider how futures (and streams), tasks, and threads all
 fit together!
 
 [message-passing]: ch17-02-concurrency-with-async.md#sending-data-between-two-tasks-using-message-passing
