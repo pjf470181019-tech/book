@@ -4,10 +4,10 @@
 
 This is intended to be a backwards-compatible release.
 
-- Added aliases of method names to better align with other async crates' terminology after tech
+- Updated method names to better align with other async crates' terminology after tech
   review feedback, including:
-  - `select` instead of `race`
-  - `block_on` instead of `run`
+  - Added `select`, keeping `race` as an alias
+  - Restored `block_on`, keeping `run` as an alias
 - Upgraded Rust, the edition, `ring`, and `quinn-proto`
 - Switched to `rustls`
 

@@ -2,7 +2,7 @@
 
 ## 🚧 Under construction! 🚧
 
-Thanks for your interesting in helping us with this! At the moment, we are not
+Thanks for your interest in helping us with this! At the moment, we are not
 ready for contributions, though.
 
 Once we stabilize the contents of the book, including the APIs we are
